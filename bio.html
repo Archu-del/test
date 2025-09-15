@@ -1,0 +1,720 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Student Profile - Leyona </title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 50%, #f093fb 100%);
+            min-height: 100vh;
+            color: #333;
+        }
+
+        /* Top Navigation */
+        .top-nav {
+            background: rgba(255, 255, 255, 0.95);
+            backdrop-filter: blur(15px);
+            padding: 1rem 0;
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+            box-shadow: 0 4px 20px rgba(0, 0, 0, 0.1);
+        }
+
+        .nav-content {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 2rem;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+        }
+
+        .nav-profile {
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+        }
+
+        .nav-avatar {
+            width: 55px;
+            height: 55px;
+            border-radius: 50%;
+            background: linear-gradient(45deg, #ff6b6b, #4ecdc4, #45b7d1);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.5rem;
+            color: white;
+            font-weight: bold;
+            border: 3px solid white;
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.2);
+        }
+
+        .nav-info h2 {
+            color: #333;
+            font-size: 1.3rem;
+            margin-bottom: 0.2rem;
+        }
+
+        .nav-info p {
+            color: #666;
+            font-size: 0.9rem;
+        }
+
+        .nav-menu {
+            display: flex;
+            gap: 1rem;
+        }
+
+        .nav-btn {
+            padding: 0.7rem 1.5rem;
+            background: linear-gradient(45deg, #667eea, #764ba2);
+            color: white;
+            text-decoration: none;
+            border-radius: 25px;
+            font-weight: 500;
+            transition: all 0.3s ease;
+            border: none;
+            cursor: pointer;
+        }
+
+        .nav-btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 8px 25px rgba(102, 126, 234, 0.4);
+        }
+
+        /* Main Container */
+        .container {
+            max-width: 1200px;
+            margin: 2rem auto;
+            padding: 0 2rem;
+        }
+
+        /* Hero Section */
+        .hero-section {
+            background: linear-gradient(135deg, rgba(255, 255, 255, 0.95), rgba(255, 255, 255, 0.85));
+            backdrop-filter: blur(10px);
+            border-radius: 25px;
+            padding: 3rem;
+            margin-bottom: 2rem;
+            text-align: center;
+            box-shadow: 0 15px 35px rgba(0, 0, 0, 0.1);
+            border: 1px solid rgba(255, 255, 255, 0.2);
+        }
+
+        .hero-avatar {
+            width: 120px;
+            height: 120px;
+            border-radius: 50%;
+            background: linear-gradient(45deg, #ff6b6b, #4ecdc4, #45b7d1, #96ceb4);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 3rem;
+            color: white;
+            font-weight: bold;
+            margin: 0 auto 1.5rem;
+            border: 5px solid white;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.2);
+        }
+
+        .hero-title {
+            font-size: 2.5rem;
+            margin-bottom: 0.5rem;
+            background: linear-gradient(45deg, #667eea, #764ba2);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        .hero-subtitle {
+            font-size: 1.2rem;
+            color: #666;
+            margin-bottom: 2rem;
+        }
+
+        .hero-stats {
+            display: flex;
+            justify-content: center;
+            gap: 3rem;
+            margin-top: 2rem;
+        }
+
+        .hero-stat {
+            text-align: center;
+        }
+
+        .hero-stat-number {
+            font-size: 2rem;
+            font-weight: bold;
+            background: linear-gradient(45deg, #ff6b6b, #4ecdc4);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        .hero-stat-label {
+            color: #666;
+            font-size: 0.9rem;
+            margin-top: 0.3rem;
+        }
+
+        /* Sections Grid */
+        .sections-container {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(350px, 1fr));
+            gap: 2rem;
+            margin-bottom: 2rem;
+        }
+
+        /* Card Styles */
+        .section-card {
+            background: rgba(255, 255, 255, 0.95);
+            backdrop-filter: blur(10px);
+            border-radius: 20px;
+            padding: 2rem;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
+            border: 1px solid rgba(255, 255, 255, 0.2);
+            transition: all 0.3s ease;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .section-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 4px;
+            background: var(--card-gradient);
+        }
+
+        .section-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 20px 40px rgba(0, 0, 0, 0.15);
+        }
+
+        .card-header {
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+            margin-bottom: 1.5rem;
+        }
+
+        .card-icon {
+            width: 50px;
+            height: 50px;
+            border-radius: 15px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.5rem;
+            color: white;
+            background: var(--card-gradient);
+        }
+
+        .card-title {
+            font-size: 1.4rem;
+            font-weight: 600;
+            color: #333;
+        }
+
+        /* Card Color Variations */
+        .about-card {
+            --card-gradient: linear-gradient(45deg, #ff6b6b, #ee5a52);
+        }
+
+        .education-card {
+            --card-gradient: linear-gradient(45deg, #4ecdc4, #44a08d);
+        }
+
+        .skills-card {
+            --card-gradient: linear-gradient(45deg, #45b7d1, #2196f3);
+        }
+
+        .portfolio-card {
+            --card-gradient: linear-gradient(45deg, #96ceb4, #85c1a3);
+        }
+
+        .achievements-card {
+            --card-gradient: linear-gradient(45deg, #feca57, #ff9ff3);
+        }
+
+        .contact-card {
+            --card-gradient: linear-gradient(45deg, #764ba2, #667eea);
+        }
+
+        /* About Section */
+        .about-text {
+            line-height: 1.7;
+            color: #555;
+            font-size: 1rem;
+        }
+
+        .interests {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 0.8rem;
+            margin-top: 1.5rem;
+        }
+
+        .interest-tag {
+            padding: 0.5rem 1rem;
+            background: linear-gradient(45deg, #ff6b6b, #ee5a52);
+            color: white;
+            border-radius: 20px;
+            font-size: 0.85rem;
+            font-weight: 500;
+        }
+
+        /* Education Timeline */
+        .education-item {
+            position: relative;
+            padding-left: 2rem;
+            margin-bottom: 1.5rem;
+            border-left: 2px solid #4ecdc4;
+        }
+
+        .education-item::before {
+            content: '';
+            position: absolute;
+            left: -6px;
+            top: 0.5rem;
+            width: 10px;
+            height: 10px;
+            background: #4ecdc4;
+            border-radius: 50%;
+        }
+
+        .education-title {
+            font-weight: 600;
+            color: #333;
+            margin-bottom: 0.3rem;
+        }
+
+        .education-school {
+            color: #4ecdc4;
+            font-size: 0.9rem;
+            margin-bottom: 0.5rem;
+        }
+
+        .education-description {
+            color: #666;
+            font-size: 0.9rem;
+        }
+
+        /* Skills with Progress Bars */
+        .skill-item {
+            margin-bottom: 1.5rem;
+        }
+
+        .skill-header {
+            display: flex;
+            justify-content: space-between;
+            margin-bottom: 0.5rem;
+        }
+
+        .skill-name {
+            font-weight: 500;
+            color: #333;
+        }
+
+        .skill-level {
+            color: #45b7d1;
+            font-weight: 500;
+        }
+
+        .skill-bar {
+            height: 8px;
+            background: #e0e0e0;
+            border-radius: 4px;
+            overflow: hidden;
+        }
+
+        .skill-progress {
+            height: 100%;
+            background: linear-gradient(45deg, #45b7d1, #2196f3);
+            border-radius: 4px;
+            transition: width 1s ease;
+        }
+
+        /* Portfolio Gallery */
+        .portfolio-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(120px, 1fr));
+            gap: 1rem;
+        }
+
+        .portfolio-item {
+            aspect-ratio: 1;
+            background: linear-gradient(45deg, #96ceb4, #85c1a3);
+            border-radius: 12px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 2rem;
+            color: white;
+            transition: all 0.3s ease;
+            cursor: pointer;
+        }
+
+        .portfolio-item:hover {
+            transform: scale(1.05);
+            box-shadow: 0 8px 25px rgba(150, 206, 180, 0.4);
+        }
+
+        /* Achievement Badges */
+        .achievements-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+            gap: 1rem;
+        }
+
+        .achievement-badge {
+            text-align: center;
+            padding: 1.5rem 1rem;
+            background: linear-gradient(135deg, rgba(254, 202, 87, 0.1), rgba(255, 159, 243, 0.1));
+            border-radius: 15px;
+            border: 2px solid rgba(254, 202, 87, 0.2);
+            transition: all 0.3s ease;
+        }
+
+        .achievement-badge:hover {
+            transform: translateY(-3px);
+            border-color: rgba(254, 202, 87, 0.4);
+        }
+
+        .badge-icon {
+            font-size: 2rem;
+            margin-bottom: 0.5rem;
+        }
+
+        .badge-title {
+            font-weight: 600;
+            color: #333;
+            font-size: 0.9rem;
+            margin-bottom: 0.3rem;
+        }
+
+        .badge-description {
+            color: #666;
+            font-size: 0.8rem;
+        }
+
+        /* Contact Info */
+        .contact-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 1rem;
+        }
+
+        .contact-item {
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+            padding: 1rem;
+            background: linear-gradient(135deg, rgba(118, 75, 162, 0.1), rgba(102, 126, 234, 0.1));
+            border-radius: 12px;
+            transition: all 0.3s ease;
+        }
+
+        .contact-item:hover {
+            background: linear-gradient(135deg, rgba(118, 75, 162, 0.2), rgba(102, 126, 234, 0.2));
+        }
+
+        .contact-icon {
+            font-size: 1.5rem;
+            color: #764ba2;
+        }
+
+        .contact-info {
+            flex: 1;
+        }
+
+        .contact-label {
+            font-size: 0.8rem;
+            color: #666;
+            margin-bottom: 0.2rem;
+        }
+
+        .contact-value {
+            font-weight: 500;
+            color: #333;
+        }
+
+        /* Full Width Sections */
+        .full-width-section {
+            grid-column: 1 / -1;
+        }
+
+        /* Responsive Design */
+        @media (max-width: 768px) {
+            .nav-content {
+                flex-direction: column;
+                gap: 1rem;
+            }
+
+            .nav-menu {
+                flex-wrap: wrap;
+                justify-content: center;
+            }
+
+            .container {
+                padding: 0 1rem;
+            }
+
+            .hero-section {
+                padding: 2rem;
+            }
+
+            .hero-stats {
+                flex-direction: column;
+                gap: 1rem;
+            }
+
+            .sections-container {
+                grid-template-columns: 1fr;
+            }
+
+            .portfolio-grid {
+                grid-template-columns: repeat(3, 1fr);
+            }
+
+            .achievements-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Top Navigation -->
+    <nav class="top-nav">
+        <div class="nav-content">
+            <div class="nav-profile">
+                <div class="nav-avatar">ER</div>
+                <div class="nav-info">
+                    <h2>Leyona</h2>
+                    <p>Computer Science &Engineering Student</p>
+                </div>
+            </div>
+            <div class="nav-menu">
+                <a href="#about" class="nav-btn">About</a>
+                <a href="#education" class="nav-btn">Education</a>
+
+                <a href="#contact" class="nav-btn">Contact</a>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Main Container -->
+    <div class="container">
+        <!-- Hero Section -->
+        <section class="hero-section">
+            <div class="hero-avatar">ER</div>
+            <h1 class="hero-title">Leyona</h1>
+            <p class="hero-subtitle"> Computer Science &Engineering Student | Creative Innovator</p>
+            <div class="hero-stats">
+                <div class="hero-stat">
+                    <div class="hero-stat-number">3.9</div>
+                    <div class="hero-stat-label">GPA</div>
+                </div>
+                <div class="hero-stat">
+                    <div class="hero-stat-number">25+</div>
+                    <div class="hero-stat-label">Projects</div>
+                </div>
+                <div class="hero-stat">
+                    <div class="hero-stat-number">8</div>
+                    <div class="hero-stat-label">Awards</div>
+                </div>
+                <div class="hero-stat">
+                    <div class="hero-stat-number">2</div>
+                    <div class="hero-stat-label">Years</div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Sections Container -->
+        <div class="sections-container">
+            <!-- About Section -->
+            <div class="section-card about-card" id="about">
+                <div class="card-header">
+                    <div class="card-icon">A</div>
+                    <h2 class="card-title">About Me</h2>
+                </div>
+                <p class="about-text">
+                    I'm a passionate Digital Arts and Design student with a love for creating visually stunning 
+                    and meaningful experiences. My work spans across graphic design, web development, and digital 
+                    illustration. I believe in the power of design to communicate, inspire, and solve real-world problems.
+                </p>
+                <div class="interests">
+                    <span class="interest-tag">UI/UX Design</span>
+                    <span class="interest-tag">Digital Art</span>
+                    <span class="interest-tag">Photography</span>
+                    <span class="interest-tag">Animation</span>
+                    <span class="interest-tag">Branding</span>
+                </div>
+            </div>
+
+            <!-- Education Section -->
+            <div class="section-card education-card" id="education">
+                <div class="card-header">
+                    <div class="card-icon">E</div>
+                    <h2 class="card-title">Education</h2>
+                </div>
+                <div class="education-item">
+                    <div class="education-title">Bachelor of Fine Arts in Digital Design</div>
+                    <div class="education-school">Art Institute of California </div>
+                    <div class="education-description">
+                        Specializing in digital media, user experience design, and creative technology
+                    </div>
+                </div>
+                <div class="education-item">
+                    <div class="education-title">Certificate in Web Development</div>
+                    <div class="education-school">FreeCodeCamp </div>
+                    <div class="education-description">
+                        Full-stack web development with focus on responsive design and user experience
+                    </div>
+                </div>
+                <div class="education-item">
+                    <div class="education-title">High School Diploma</div>
+                    <div class="education-school">Creative Arts High School </div>
+                    <div class="education-description">
+                        Art Honor Society President, Graduated with Honors
+                    </div>
+                </div>
+            </div>
+
+            <!-- Skills Section -->
+            <div class="section-card skills-card">
+                <div class="card-header">
+                    <div class="card-icon">S</div>
+                    <h2 class="card-title">Skills & Expertise</h2>
+                </div>
+                <div class="skill-item">
+                    <div class="skill-header">
+                        <span class="skill-name">Adobe Creative Suite</span>
+                        <span class="skill-level">95%</span>
+                    </div>
+                    <div class="skill-bar">
+                        <div class="skill-progress" style="width: 95%"></div>
+                    </div>
+                </div>
+                <div class="skill-item">
+                    <div class="skill-header">
+                        <span class="skill-name">UI/UX Design</span>
+                        <span class="skill-level">90%</span>
+                    </div>
+                    <div class="skill-bar">
+                        <div class="skill-progress" style="width: 90%"></div>
+                    </div>
+                </div>
+                <div class="skill-item">
+                    <div class="skill-header">
+                        <span class="skill-name">HTML/CSS</span>
+                        <span class="skill-level">85%</span>
+                    </div>
+                    <div class="skill-bar">
+                        <div class="skill-progress" style="width: 85%"></div>
+                    </div>
+                </div>
+                <div class="skill-item">
+                    <div class="skill-header">
+                        <span class="skill-name">JavaScript</span>
+                        <span class="skill-level">75%</span>
+                    </div>
+                    <div class="skill-bar">
+                        <div class="skill-progress" style="width: 75%"></div>
+                    </div>
+                </div>
+                <div class="skill-item">
+                    <div class="skill-header">
+                        <span class="skill-name">3D Modeling</span>
+                        <span class="skill-level">70%</span>
+                    </div>
+                    <div class="skill-bar">
+                        <div class="skill-progress" style="width: 70%"></div>
+                    </div>
+                </div>
+            </div>
+
+
+
+            <!-- Achievements Section -->
+            <div class="section-card achievements-card full-width-section">
+                <div class="card-header">
+                    <div class="card-icon">T</div>
+                    <h2 class="card-title">Achievements </h2>
+                </div>
+                <div class="achievements-grid">
+                    <div class="achievement-badge">
+                        <div class="badge-icon">1</div>
+                        <div class="badge-title">Best Design Award</div>
+                        <div class="badge-description">Student Design Competition 2024</div>
+                    </div>
+                    <div class="achievement-badge">
+                        <div class="badge-icon">*</div>
+                        <div class="badge-title">Dean's List</div>
+                        <div class="badge-description">4 Consecutive Semesters</div>
+                    </div>
+                    <div class="achievement-badge">
+                        <div class="badge-icon">F</div>
+                        <div class="badge-title">Featured Artist</div>
+                        <div class="badge-description">Campus Gallery Exhibition</div>
+                    </div>
+                    <div class="achievement-badge">
+                        <div class="badge-icon">G</div>
+                        <div class="badge-title">Innovation Grant</div>
+                        <div class="badge-description">$5,000 Creative Project Fund</div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Contact Section -->
+            <div class="section-card contact-card full-width-section" id="contact">
+                <div class="card-header">
+                    <div class="card-icon">C</div>
+                    <h2 class="card-title">Get In Touch</h2>
+                </div>
+                <div class="contact-grid">
+                    <div class="contact-item">
+                        <div class="contact-icon">@</div>
+                        <div class="contact-info">
+                            <div class="contact-label">Email</div>
+                            <div class="contact-value">leyona@artinstitute.edu</div>
+                        </div>
+                    </div>
+                    <div class="contact-item">
+                        <div class="contact-icon">#</div>
+                        <div class="contact-info">
+                            <div class="contact-label">Phone</div>
+                            <div class="contact-value">+91 1234567891</div>
+                        </div>
+                    </div>
+                    <div class="contact-item">
+                        <div class="contact-icon">W</div>
+                        <div class="contact-info">
+                            <div class="contact-label">Website</div>
+                            <div class="contact-value">leyona.design</div>
+                        </div>
+                    </div>
+                    <div class="contact-item">
+                        <div class="contact-icon">L</div>
+                        <div class="contact-info">
+                            <div class="contact-label">LinkedIn</div>
+                            <div class="contact-value">linkedin.com/in/leyona</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+<script>(function(){function c(){var b=a.contentDocument||a.contentWindow.document;if(b){var d=b.createElement('script');d.innerHTML="window.__CF$cv$params={r:'97bf49ca574e3b34',t:'MTc1NzM0MzM0MS4wMDAwMDA='};var a=document.createElement('script');a.nonce='';a.src='/cdn-cgi/challenge-platform/scripts/jsd/main.js';document.getElementsByTagName('head')[0].appendChild(a);";b.getElementsByTagName('head')[0].appendChild(d)}}if(document.body){var a=document.createElement('iframe');a.height=1;a.width=1;a.style.position='absolute';a.style.top=0;a.style.left=0;a.style.border='none';a.style.visibility='hidden';document.body.appendChild(a);if('loading'!==document.readyState)c();else if(window.addEventListener)document.addEventListener('DOMContentLoaded',c);else{var e=document.onreadystatechange||function(){};document.onreadystatechange=function(b){e(b);'loading'!==document.readyState&&(document.onreadystatechange=e,c())}}}})();</script></body>
+</html>

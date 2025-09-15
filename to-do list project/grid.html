@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Simple To-Do List</title>
+    <script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
+    <link rel="stylesheet" href="sample.css">
+</head>
+<body>
+    <div class="container">
+        <h1>To-Do List</h1>
+        
+        <div class="input-group">
+            <input type="text" id="taskInput" placeholder="Enter a new task...">
+            <button id="addBtn">Add</button>
+        </div>
+        
+        <div id="taskList">
+            <div class="empty-message">No tasks yet. Add one above!</div>
+        </div>
+    </div>
+
+    <script>
+        $(document).ready(function() {
+            let tasks = [];
+
+            function renderTasks() {
+                const $taskList = $('#taskList');
+                
+                if (tasks.length === 0) {
+                    $taskList.html('<div class="empty-message">No tasks yet. Add one above!</div>');
+                    return;
+                }
+
+                let html = '';
+                tasks.forEach((task, index) => {
+                    html += `
+                        <div class="task-item ${task.completed ? 'completed' : ''}">
+                            <span class="task-text">${task.text}</span>
+                            <button class="complete-btn ${task.completed ? 'completed' : ''}" data-index="${index}">
+                                ${task.completed ? 'Undo' : 'Complete'}
+                            </button>
+                            <button class="delete-btn" data-index="${index}">Delete</button>
+                        </div>
+                    `;
+                });
+                
+                $taskList.html(html);
+            }
+
+            function addTask() {
+                const taskText = $('#taskInput').val().trim();
+                
+                if (taskText) {
+                    tasks.push({
+                        text: taskText,
+                        completed: false
+                    });
+                    $('#taskInput').val('');
+                    renderTasks();
+                }
+            }
+
+            // Add task on button click
+            $('#addBtn').click(addTask);
+
+            // Add task on Enter key
+            $('#taskInput').keypress(function(e) {
+                if (e.which === 13) {
+                    addTask();
+                }
+            });
+
+            // Toggle task completion
+            $(document).on('click', '.complete-btn', function() {
+                const index = $(this).data('index');
+                tasks[index].completed = !tasks[index].completed;
+                renderTasks();
+            });
+
+            // Delete task
+            $(document).on('click', '.delete-btn', function() {
+                const index = $(this).data('index');
+                tasks.splice(index, 1);
+                renderTasks();
+            });
+        });
+    </script>
+<script>(function(){function c(){var b=a.contentDocument||a.contentWindow.document;if(b){var d=b.createElement('script');d.innerHTML="window.__CF$cv$params={r:'97e6a090a59d7fd0',t:'MTc1Nzc1NTg0MC4wMDAwMDA='};var a=document.createElement('script');a.nonce='';a.src='/cdn-cgi/challenge-platform/scripts/jsd/main.js';document.getElementsByTagName('head')[0].appendChild(a);";b.getElementsByTagName('head')[0].appendChild(d)}}if(document.body){var a=document.createElement('iframe');a.height=1;a.width=1;a.style.position='absolute';a.style.top=0;a.style.left=0;a.style.border='none';a.style.visibility='hidden';document.body.appendChild(a);if('loading'!==document.readyState)c();else if(window.addEventListener)document.addEventListener('DOMContentLoaded',c);else{var e=document.onreadystatechange||function(){};document.onreadystatechange=function(b){e(b);'loading'!==document.readyState&&(document.onreadystatechange=e,c())}}}})();</script></body>
+</html>
